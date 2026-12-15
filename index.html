@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zaid Husam Eddin · cosy puzzle games in Unity &amp; C#</title>
+<meta name="description" content="Game developer in Istanbul. Puzzle games built in Unity and C#, all playable in your browser.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff6e8">
+<meta property="og:title" content="Zaid's Café · cosy puzzle games">
+<meta property="og:description" content="Puzzle games built in Unity and C#, all playable in your browser.">
+<meta property="og:image" content="https://ifnotzaid.github.io/assets/art/hero-1200.webp">
+<link rel="icon" href="assets/tiles/t2.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Back to the top">
+    <span class="brand__paw" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#paw"/></svg></span>
+    <span>Zaid's <b>Café</b></span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#menu">Menu</a>
+    <a href="#sip">Try a sip</a>
+    <a href="#kitchen">Kitchen</a>
+    <a href="#recipe">Recipe</a>
+  </nav>
+  <div class="nav__right">
+    <span class="score" id="score" title="Tiles popped" aria-live="polite"><img src="assets/tiles/t0.webp" alt=""><b>0</b></span>
+    <button class="icon-btn" id="soundBtn" aria-label="Sound on" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <a class="btn btn--pink btn--sm" href="#contact">Say hi</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__text">
+    <p class="open"><span class="dot"></span>Open for orders · Istanbul</p>
+    <h1>I cook up cosy<br><span class="squiggle">puzzle games</span></h1>
+    <p class="lead">I'm Zaid, a software engineering grad who builds casual games in <b>Unity</b> and <b>C#</b>. Everything on the menu runs in your browser, so go ahead and play. And yes, the tiles floating around are poppable.</p>
+    <div class="hero__cta">
+      <a class="btn btn--mint" href="#menu">See today's menu</a>
+      <a class="btn btn--gold" href="https://ifnotzaid.github.io/pati-cafe-unity/" target="_blank" rel="noopener">Play Pati Café <span class="arr">▸</span></a>
+    </div>
+  </div>
+
+  <div class="hero__art">
+    <div class="frame" id="heroFrame">
+      <img src="assets/art/hero.webp" srcset="assets/art/hero-1200.webp 1200w, assets/art/hero.webp 1344w" sizes="(max-width: 900px) 100vw, 56vw" alt="Pamuk the cat coding a game at the café counter while Lokum brings tea and Martı the seagull watches" width="1344" height="752">
+      <span class="frame__tip">tap the café ♥</span>
+    </div>
+
+    <div class="ticket" id="ticket" aria-label="About me">
+      <div class="ticket__head"><b>ORDER #2026</b><span>table: you</span></div>
+      <ul>
+        <li><span>1×</span> Junior game developer</li>
+        <li><span>+</span> Unity · C# · JS</li>
+        <li><span>+</span> B.Sc. Software Eng.</li>
+        <li><span>+</span> Arabic · English · Turkish</li>
+        <li><span>+</span> Istanbul · remote/hybrid</li>
+      </ul>
+      <div class="ticket__total"><span>TOTAL</span><span class="dots"></span><b>1 interview</b></div>
+      <div class="ticket__stamp">FRESH</div>
+    </div>
+  </div>
+
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="section" id="menu">
+  <div class="section__head">
+    <h2 class="pill pill--tea">Today's menu</h2>
+    <p>Four games, all built from scratch and all playable right now. The clips are real gameplay, recorded straight from the builds.</p>
+  </div>
+
+  <article class="dish">
+    <div class="dish__phone tilt">
+      <div class="phone"><video muted loop playsinline preload="none" poster="assets/clips/cafe.jpg" data-src="assets/clips/cafe.mp4"></video></div>
+      <span class="stamp">chef's pick</span>
+    </div>
+    <div class="dish__text">
+      <p class="tags"><span>Unity</span><span>C#</span><span>WebGL</span></p>
+      <h3>Pati Café</h3>
+      <p class="dish__sub">A story-driven match-3 by the Bosphorus. Help Nermin Teyze rebuild her café, one level at a time.</p>
+      <ul class="ticks">
+        <li>24 levels in two chapters, with specials, combos, crates, stains, yarn and a booster.</li>
+        <li>Rules live in a pure C# engine with no Unity references. Each move returns steps that the view animates, and 24 NUnit tests run in CI.</li>
+        <li>Pooled tiles, a home-made tween system and a UI built entirely in code. The music and sound effects are synthesised.</li>
+      </ul>
+      <div class="dish__cta">
+        <a class="btn btn--mint" href="https://ifnotzaid.github.io/pati-cafe-unity/" target="_blank" rel="noopener">Play now <span class="arr">▸</span></a>
+        <a class="btn btn--cream" href="https://github.com/ifnotzaid/pati-cafe-unity" target="_blank" rel="noopener">Recipe (code)</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="dish dish--flip">
+    <div class="dish__phone tilt">
+      <div class="phone"><video muted loop playsinline preload="none" poster="assets/clips/serbet.jpg" data-src="assets/clips/serbet.mp4"></video></div>
+      <img class="peek" src="assets/art/pamuk-phone.webp" alt="" width="211" height="260" loading="lazy">
+    </div>
+    <div class="dish__text">
+      <p class="tags"><span>Unity</span><span>C#</span><span>Solver</span></p>
+      <h3>Pati Şerbet</h3>
+      <p class="dish__sub">The Tulip Festival is thirsty! Sort the sherbets into their own glasses, pour by pour.</p>
+      <ul class="ticks">
+        <li>All 20 levels are proven solvable by a depth-first solver, which also sets each level's par.</li>
+        <li>A dead-end check searches every reachable pour and tells you when a level can't be finished. Tested on 11,000 random positions with no false alarms.</li>
+        <li>Glasses tilt over their target and pour layer by layer. From level 12, hidden layers keep you guessing.</li>
+      </ul>
+      <div class="dish__cta">
+        <a class="btn btn--pink" href="https://ifnotzaid.github.io/pati-serbet-unity/" target="_blank" rel="noopener">Play now <span class="arr">▸</span></a>
+        <a class="btn btn--cream" href="https://ifnotzaid.github.io/pati-serbet/" target="_blank" rel="noopener">Web version</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="sides">
+    <article class="side">
+      <div class="side__phone tilt"><div class="phone phone--sm"><video muted loop playsinline preload="none" poster="assets/clips/web.jpg" data-src="assets/clips/web.mp4"></video></div></div>
+      <div>
+        <p class="tags"><span>JavaScript</span><span>Canvas</span><span>Web Audio</span></p>
+        <h3>Pati Café, the original</h3>
+        <p>Where Pati Café started: plain JavaScript and Canvas. A bot plays every level 40 times to set its move limit and star scores, and 21 unit tests (random-play fuzzing included) keep the rules honest.</p>
+        <div class="dish__cta">
+          <a class="btn btn--gold btn--sm" href="https://ifnotzaid.github.io/pati-cafe/" target="_blank" rel="noopener">Play <span class="arr">▸</span></a>
+          <a class="btn btn--cream btn--sm" href="https://github.com/ifnotzaid/pati-cafe" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </article>
+    <article class="side">
+      <div class="side__phone tilt"><div class="phone phone--sm phone--dark"><video muted loop playsinline preload="none" poster="assets/clips/sparkle.jpg" data-src="assets/clips/sparkle.mp4"></video></div></div>
+      <div>
+        <p class="tags"><span>HTML5</span><span>Playable ad</span><span>19 KB</span></p>
+        <h3>Sparkle Swap</h3>
+        <p>A 30-second match-3 playable ad in one 19 KB file with no libraries. A tutorial hand points at a real valid move, boards are seeded so they always have one, and the end card is MRAID-ready.</p>
+        <div class="dish__cta">
+          <a class="btn btn--gold btn--sm" href="https://ifnotzaid.github.io/sparkle-swap-playable/" target="_blank" rel="noopener">Play <span class="arr">▸</span></a>
+          <a class="btn btn--cream btn--sm" href="https://github.com/ifnotzaid/sparkle-swap-playable" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ MINI GAME ============ -->
+<section class="section sip" id="sip">
+  <div class="section__head">
+    <h2 class="pill pill--pink">Try a sip</h2>
+    <p>A tiny taste of Pati Şerbet, right here. Tap a glass, then tap another to pour. Each flavour wants its own glass.</p>
+  </div>
+  <div class="sip__counter">
+    <div class="sip__board" id="sipBoard" role="group" aria-label="Sherbet sorting mini-game"></div>
+    <div class="sip__bar">
+      <span class="sip__moves">Pours: <b id="sipMoves">0</b></span>
+      <button class="btn btn--cream btn--sm" id="sipUndo">Undo</button>
+      <button class="btn btn--gold btn--sm" id="sipNew">New round</button>
+    </div>
+    <div class="sip__win" id="sipWin" hidden>
+      <img src="assets/art/pamuk.webp" alt="" width="120" height="132">
+      <div>
+        <b>Afiyet olsun!</b>
+        <p>Sorted in <span id="sipWinMoves"></span> pours. That's the core loop in about 100 lines of JavaScript. The full game has 20 solver-checked levels.</p>
+        <a class="btn btn--pink btn--sm" href="https://ifnotzaid.github.io/pati-serbet-unity/" target="_blank" rel="noopener">Play the full game <span class="arr">▸</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KITCHEN ============ -->
+<section class="section" id="kitchen">
+  <div class="section__head section__head--art">
+    <div>
+      <h2 class="pill pill--mint">From the kitchen</h2>
+      <p>Not everything here is a game. These are tools and apps, each tested and measured.</p>
+    </div>
+    <img class="wobble-on-hover" src="assets/art/lokum-robot.webp" alt="Lokum the chef cat fixing a little robot" width="244" height="260" loading="lazy">
+  </div>
+  <div class="cards">
+    <a class="card" href="https://github.com/ifnotzaid/review-triage" target="_blank" rel="noopener">
+      <span class="card__icon" style="--c:var(--sky)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-4 3.5V16H4z"/><path d="M12 7.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" class="f"/></svg></span>
+      <h3>review-triage</h3>
+      <p>Sorts English and Turkish player reviews by issue, severity and sentiment with the Claude API, then writes a weekly digest for the game team. Scored against hand-labelled reviews and a keyword baseline.</p>
+      <p class="tags"><span>Python</span><span>LLM</span><span>Evaluation</span></p>
+    </a>
+    <a class="card" href="https://github.com/ifnotzaid/injection-guard" target="_blank" rel="noopener">
+      <span class="card__icon" style="--c:var(--pink)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span>
+      <h3>injection-guard</h3>
+      <p>Flags prompt-injection attempts in four languages and masks personal data before it reaches a model. Checksums (T.C. Kimlik, IBAN, Luhn) stop it from masking ordinary numbers by mistake.</p>
+      <p class="tags"><span>Python</span><span>Security</span><span>PII</span></p>
+    </a>
+    <a class="card" href="https://github.com/ifnotzaid/pay-in-4" target="_blank" rel="noopener">
+      <span class="card__icon" style="--c:var(--gold)"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span>
+      <h3>pay-in-4</h3>
+      <p>A buy-now-pay-later API that splits a purchase into four payments. Money is exact integer arithmetic, and idempotency keys mean a retried request can never charge twice. 16 tests run in CI.</p>
+      <p class="tags"><span>TypeScript</span><span>Node.js</span><span>API</span></p>
+    </a>
+  </div>
+</section>
+
+<!-- ============ RECIPE ============ -->
+<section class="section" id="recipe">
+  <div class="section__head">
+    <h2 class="pill pill--gold">My recipe</h2>
+    <p>How I build a puzzle game so it plays well and keeps working.</p>
+  </div>
+  <ol class="steps">
+    <li class="step"><span class="step__n">1</span><h3>Rules first</h3><p>The game rules sit in plain C# with no engine code. A move goes in, and a list of steps (swap, clear, fall) comes out.</p></li>
+    <li class="step"><span class="step__n">2</span><h3>Test everything</h3><p>Unit tests run on every push. Bots and solvers play the levels so I know each one can be finished, and how hard it is.</p></li>
+    <li class="step"><span class="step__n">3</span><h3>Make it juicy</h3><p>The view animates those steps with tweens, pooled objects and a little squash and stretch. Feel matters.</p></li>
+    <li class="step"><span class="step__n">4</span><h3>Serve it hot</h3><p>WebGL builds go straight to the browser. Test hooks check that what's drawn matches the real game state.</p></li>
+  </ol>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <img class="contact__bird" src="assets/art/marti-letter.webp" alt="Martı the seagull carrying a letter" width="225" height="220" loading="lazy">
+  <h2>Fancy a game dev?</h2>
+  <p>I'm looking for my first game developer role in Türkiye. I'm based in Istanbul and open to remote or hybrid work. Martı will happily deliver your message.</p>
+  <div class="contact__cta">
+    <a class="btn btn--mint" href="https://www.linkedin.com/in/zaid-husam-eddin" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    <a class="btn btn--cream" href="https://github.com/ifnotzaid" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>Made in Istanbul by Zaid Husam Eddin · hand-written HTML, CSS and JS, no frameworks · Pamuk, Lokum and Martı are from Pati Café</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="6.5" rx="2.2" ry="2.9"/><ellipse cx="14.5" cy="6.5" rx="2.2" ry="2.9"/><ellipse cx="18.5" cy="10.5" rx="2.2" ry="2.8"/></symbol>
+</svg>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

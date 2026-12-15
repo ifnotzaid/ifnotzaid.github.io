@@ -162,14 +162,17 @@ p{margin:0}
 @keyframes tick{to{transform:none}}
 .dish__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 
-.phone{position:relative;width:min(300px,70vw);aspect-ratio:9/19.5;border:var(--line);border-radius:44px;padding:10px;background:#3a241c;
-  box-shadow:0 14px 0 rgba(74,44,34,.22),inset 0 0 0 3px #5a3a2e;transform-style:preserve-3d;transition:transform .5s var(--soft)}
-.phone::before{content:"";position:absolute;z-index:2;left:50%;top:16px;width:76px;height:20px;border-radius:12px;background:#3a241c;transform:translateX(-50%)}
-.phone video{width:100%;height:100%;object-fit:cover;border-radius:34px;background:var(--paper)}
-.phone--sm{width:min(200px,52vw);border-radius:34px;padding:8px}
-.phone--sm::before{width:54px;height:14px;top:13px}
-.phone--sm video{border-radius:27px}
-.phone--dark video{background:#2a1846}
+/* iPhone frame: screen ratio, corner curve and island taken from the real recordings (1179 x 2556) */
+.phone{--w:min(286px,68vw);position:relative;width:var(--w);padding:calc(var(--w)*.032);border-radius:calc(var(--w)*.17);
+  background:#1d1512;
+  box-shadow:0 0 0 2px var(--ink),inset 0 0 0 calc(var(--w)*.012) #4a3a33,0 14px 0 rgba(74,44,34,.2);transform-style:preserve-3d;transition:transform .5s var(--soft)}
+.phone video{display:block;width:100%;height:auto;aspect-ratio:1179/2556;object-fit:cover;border-radius:calc(var(--w)*.138);background:#33241f}
+.island{position:absolute;z-index:3;left:50%;transform:translateX(-50%);
+  top:calc(var(--w)*.032 + var(--w)*.936*2556/1179*.012);width:calc(var(--w)*.936*.46);height:calc(var(--w)*.936*2556/1179*.047);
+  border-radius:999px;background:#000}
+/* side buttons */
+.phone::before{content:"";position:absolute;left:-5px;top:22%;width:4px;height:9%;border-radius:3px 0 0 3px;background:#1d1512;
+  box-shadow:0 calc(var(--w)*.2) 0 #1d1512}
 .tilt{cursor:default}
 .stamp{position:absolute;top:30px;right:-34px;z-index:3;padding:8px 14px;border:var(--line);border-radius:14px;background:var(--gold);font-family:var(--display);font-weight:600;font-size:17px;
   box-shadow:0 5px 0 rgba(74,44,34,.25);transform:rotate(12deg);animation:sway 3s ease-in-out infinite alternate}
@@ -177,12 +180,6 @@ p{margin:0}
 .peek{position:absolute;z-index:3;width:150px;left:-90px;bottom:-24px;transition:transform .5s var(--spring);transform-origin:50% 100%;cursor:pointer}
 .peek:hover{transform:translateY(-10px) rotate(-6deg)}
 
-.sides{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.side{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;padding:26px;border:var(--line);border-radius:30px;background:#fffaf2;box-shadow:var(--drop);
-  transition:transform .4s var(--spring),box-shadow .3s}
-.side:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 11px 0 rgba(74,44,34,.2)}
-.side h3{font-size:28px;margin:12px 0 8px}
-.side p:not(.tags){color:var(--ink-soft);font-size:16px;margin-bottom:16px}
 
 /* ---------- mini game ---------- */
 .sip__counter{position:relative;max-width:760px;margin:0 auto;padding:34px 26px 26px;border:var(--line);border-radius:34px;background:
@@ -272,9 +269,8 @@ p{margin:0}
 .btn .arr{display:inline-block;transition:transform .3s var(--spring)}
 .btn:hover .arr{transform:translateX(4px)}
 /* a light sweep across a phone screen when you point at it */
-.phone::after{content:"";position:absolute;z-index:2;inset:10px;border-radius:34px;pointer-events:none;
+.phone::after{content:"";position:absolute;z-index:2;inset:calc(var(--w)*.032);border-radius:calc(var(--w)*.138);pointer-events:none;
   background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%) -200% 0/250% 100% no-repeat;transition:background-position 0s}
-.phone--sm::after{inset:8px;border-radius:27px}
 .tilt:hover .phone::after{background-position:200% 0;transition:background-position 1.1s var(--soft)}
 /* glasses lean a little toward the pointer */
 .glass:not(.sel):hover{transform:translateY(-4px) rotate(-1.5deg)}
@@ -283,7 +279,6 @@ p{margin:0}
 .open:hover .dot{animation:ping .8s infinite}
 /* tags and cards: the lift is staggered so they never move in lockstep */
 .cards .card:nth-child(3):hover{transform:translateY(-6px) rotate(-.5deg)}
-.side:nth-child(2):hover{transform:translateY(-5px) rotate(.4deg)}
 /* the counter in Try a sip pulses when it changes */
 .sip__moves b{display:inline-block}
 .sip__moves b.tick{animation:bump .35s var(--spring)}
@@ -303,7 +298,7 @@ p{margin:0}
   .ticket{left:auto;right:6px;bottom:-62px;width:220px;font-size:12px}
   .dish,.dish--flip{grid-template-columns:1fr;gap:34px;margin-bottom:80px}
   .dish--flip .dish__phone{order:0}
-  .sides,.cards{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr;row-gap:40px}
   .step::after{display:none}
   .nav__links{display:none}
@@ -313,9 +308,7 @@ p{margin:0}
   body{font-size:16px}
   .hero h1{font-size:44px}
   .squiggle{white-space:normal}
-  .side{grid-template-columns:1fr;justify-items:start}
-  .side__phone{justify-self:center}
-  .steps{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
   .stamp{right:-12px}
   .peek{width:110px;left:-40px}
   .section__head--art img{width:130px}

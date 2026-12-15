@@ -158,7 +158,7 @@ const vio = new IntersectionObserver(es => es.forEach(e => {
 $$("video[data-src]").forEach(v => vio.observe(v));
 
 /* ---------- reveal on scroll ---------- */
-$$(".section__head, .dish, .side, .card, .step, .sip__counter, .contact").forEach(el => el.classList.add("reveal"));
+$$(".section__head, .dish, .card, .step, .sip__counter, .contact").forEach(el => el.classList.add("reveal"));
 const rio = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); }
 }), { threshold: .18, rootMargin: "0px 0px -40px 0px" });

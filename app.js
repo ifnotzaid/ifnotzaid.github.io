@@ -61,7 +61,7 @@ function say(el, lines) {
 
 /* ---------- characters react ---------- */
 const LINES = {
-  pamuk: ["Miyav!", "Wanna play?", "Level 9 is my favourite", "Psst, try the mini-game", "I sorted that one!"],
+  pamuk: ["Miyav!", "Wanna play?", "Level 9 is my favorite", "Psst, try the mini-game", "I sorted that one!"],
   lokum: ["Tests are passing!", "Fixing a bug…", "Bip bop, it compiles", "One more feature?"],
   marti: ["Got mail?", "I deliver fast!", "Hire Zaid, get sherbet", "Squawk!"],
   hero: ["Çay?", "Ship it!", "One more level…", "Miyav!", "Fresh lokum!", "Afiyet olsun!"],
@@ -177,7 +177,7 @@ const sio = new IntersectionObserver(es => es.forEach(e => {
 $$("section[id]").forEach(s => sio.observe(s));
 
 /* ---------- Try a sip: a pocket-size Pati Şerbet ---------- */
-const CAP = 4, FLAVOURS = ["#ef8fb4", "#6fcf97", "#ffd84a"], GLASSES = 5;
+const CAP = 4, FLAVORS = ["#ef8fb4", "#6fcf97", "#ffd84a"], GLASSES = 5;
 const board = $("#sipBoard");
 let glasses = [], hist = [], moves = 0, sel = -1, won = false;
 const done = g => g.length === CAP && g.every(c => c === g[0]);
@@ -208,9 +208,9 @@ function solvable(start) { // small breadth-first search so every round can be f
 function newRound() {
   let g;
   do {
-    const pool = []; FLAVOURS.forEach((_, i) => { for (let k = 0; k < CAP; k++) pool.push(i); });
+    const pool = []; FLAVORS.forEach((_, i) => { for (let k = 0; k < CAP; k++) pool.push(i); });
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-    g = []; for (let i = 0; i < FLAVOURS.length; i++) g.push(pool.slice(i * CAP, i * CAP + CAP));
+    g = []; for (let i = 0; i < FLAVORS.length; i++) g.push(pool.slice(i * CAP, i * CAP + CAP));
     while (g.length < GLASSES) g.push([]);
   } while (g.some(x => x.length && done(x)) || !solvable(g));
   glasses = g; hist = []; moves = 0; sel = -1; won = false;
@@ -224,7 +224,7 @@ function render(fresh = {}) {
     b.setAttribute("aria-label", `Glass ${i + 1}: ${g.length ? g.length + " layers" : "empty"}`);
     g.forEach((c, k) => {
       const l = document.createElement("span"); l.className = "layer" + (fresh[i] && k >= g.length - fresh[i] ? " new" : "");
-      l.style.setProperty("--c", FLAVOURS[c]); b.appendChild(l);
+      l.style.setProperty("--c", FLAVORS[c]); b.appendChild(l);
     });
     const straw = document.createElement("span"); straw.className = "straw"; b.appendChild(straw);
     if (done(g)) b.classList.add("done");
@@ -248,7 +248,7 @@ function tap(i) {
   render({ [i]: n });
   if (finished) {
     setTimeout(sfx.seal, 250);
-    const r = board.children[i].getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + 20, [FLAVOURS[glasses[i][0]], "#ffcf5a", "#fff"], 14);
+    const r = board.children[i].getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + 20, [FLAVORS[glasses[i][0]], "#ffcf5a", "#fff"], 14);
   }
   if (solvedNow()) win();
 }
@@ -256,7 +256,7 @@ function nudge(i) { sfx.nope(); const el = board.children[i]; el.classList.remov
 function win() {
   won = true; sfx.win();
   const r = board.getBoundingClientRect();
-  for (let k = 0; k < 4; k++) setTimeout(() => sparks(rand(r.left, r.right), rand(r.top, r.top + r.height / 2), [...FLAVOURS, "#ffcf5a", "#4fae8c"], 18), k * 160);
+  for (let k = 0; k < 4; k++) setTimeout(() => sparks(rand(r.left, r.right), rand(r.top, r.top + r.height / 2), [...FLAVORS, "#ffcf5a", "#4fae8c"], 18), k * 160);
   $("#sipWinMoves").textContent = moves;
   setTimeout(() => { $("#sipWin").hidden = false; }, 500);
 }

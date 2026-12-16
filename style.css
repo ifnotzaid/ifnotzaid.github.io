@@ -176,6 +176,7 @@ p{margin:0}
 .tilt{cursor:default}
 .stamp{position:absolute;top:30px;right:-34px;z-index:3;padding:8px 14px;border:var(--line);border-radius:14px;background:var(--gold);font-family:var(--display);font-weight:600;font-size:17px;
   box-shadow:0 5px 0 rgba(74,44,34,.25);transform:rotate(12deg);animation:sway 3s ease-in-out infinite alternate}
+.stamp--new{background:var(--mint);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
 @keyframes sway{to{transform:rotate(6deg) translateY(-4px)}}
 .peek{position:absolute;z-index:3;width:150px;left:-90px;bottom:-24px;transition:transform .5s var(--spring);transform-origin:50% 100%;cursor:pointer}
 .peek:hover{transform:translateY(-10px) rotate(-6deg)}
@@ -213,7 +214,7 @@ p{margin:0}
 @keyframes hop{to{transform:translateY(-8px) rotate(3deg)}}
 
 /* ---------- kitchen cards ---------- */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .card{display:flex;flex-direction:column;gap:12px;padding:26px;border:var(--line);border-radius:28px;background:#fffaf2;text-decoration:none;box-shadow:var(--drop);
   transition:transform .4s var(--spring),box-shadow .3s}
 .card:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 12px 0 rgba(74,44,34,.2)}

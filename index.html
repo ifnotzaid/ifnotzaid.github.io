@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -78,7 +78,7 @@
 <section class="section" id="menu">
   <div class="section__head">
     <h2 class="pill pill--tea">Today's menu</h2>
-    <p>Two games, built from scratch in Unity and playable right now. The clips are real gameplay, recorded on my phone.</p>
+    <p>Three games, built from scratch in Unity and playable right now. The clips are real gameplay.</p>
   </div>
 
   <article class="dish">
@@ -123,6 +123,27 @@
     </div>
   </article>
 
+  <article class="dish">
+    <div class="dish__phone tilt">
+      <div class="phone"><video muted loop playsinline preload="none" poster="assets/clips/kavanoz.jpg" data-src="assets/clips/kavanoz.mp4"></video></div>
+      <span class="stamp stamp--new">new</span>
+    </div>
+    <div class="dish__text">
+      <p class="tags"><span>Unity</span><span>C#</span><span>Physics</span></p>
+      <h3>Pati Kavanoz</h3>
+      <p class="dish__sub">Drop treats into Nermin Teyze's jar. Two of a kind merge into the next, all the way up to Pamuk's yarn ball.</p>
+      <ul class="ticks">
+        <li>A small physics solver written for this game: fixed 60&nbsp;Hz steps, seeded and deterministic, so the same drops always give the same jar.</li>
+        <li>Two bots played 1,000 games in plain .NET to tune treat sizes and drop odds. They also caught a bug where merges launched treats out of the jar.</li>
+        <li>Today's jar gives everyone the same treats each day. Martı can peck one treat away per game.</li>
+      </ul>
+      <div class="dish__cta">
+        <a class="btn btn--gold" href="https://ifnotzaid.github.io/pati-kavanoz-unity/" target="_blank" rel="noopener">Play now <span class="arr">▸</span></a>
+        <a class="btn btn--cream" href="https://github.com/ifnotzaid/pati-kavanoz-unity" target="_blank" rel="noopener">Recipe (code)</a>
+      </div>
+    </div>
+  </article>
+
 </section>
 
 <!-- ============ MINI GAME ============ -->
@@ -159,6 +180,12 @@
     <img class="wobble-on-hover" src="assets/art/lokum-robot.webp" alt="Lokum the chef cat fixing a little robot" width="244" height="260" loading="lazy">
   </div>
   <div class="cards">
+    <a class="card" href="https://github.com/ifnotzaid/bank-assistant" target="_blank" rel="noopener">
+      <span class="card__icon" style="--c:var(--mint)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20h17"/></svg></span>
+      <h3>bank-assistant</h3>
+      <p>Answers questions over a bank's PDF, Word and Excel documents in Turkish and English with Gemini. Every answer cites its page or row, personal data is masked, and a 52-question evaluation scored 46/46 answers correct and 6/6 refusals.</p>
+      <p class="tags"><span>Python</span><span>RAG</span><span>Evaluation</span></p>
+    </a>
     <a class="card" href="https://github.com/ifnotzaid/review-triage" target="_blank" rel="noopener">
       <span class="card__icon" style="--c:var(--sky)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-4 3.5V16H4z"/><path d="M12 7.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" class="f"/></svg></span>
       <h3>review-triage</h3>
@@ -217,6 +244,6 @@
   <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="6.5" rx="2.2" ry="2.9"/><ellipse cx="14.5" cy="6.5" rx="2.2" ry="2.9"/><ellipse cx="18.5" cy="10.5" rx="2.2" ry="2.8"/></symbol>
 </svg>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
